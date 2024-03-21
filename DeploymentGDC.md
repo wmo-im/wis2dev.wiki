@@ -1,0 +1,113 @@
+# Global Discovery Catalogue deployment
+
+## Overview
+
+This page describes the deployment of the WIS2 GDC on the WIS2 global infrastructure testing environment, available at https://gdc.wis2dev.io.
+
+### Infrastructure
+
+The WIS2 GDC is deployed to Amazon Web Services (EC2 t2.medium with 24GB storage), with ports 443 and 8883 enabled.
+
+### Software
+
+The WIS2 GDC is powered by the [wis2-gdc](https://github.com/wmo-im/wis2-gdc) Reference Implementation.
+
+## Deployment
+
+### Certificates
+
+Certificates are managed using certbot and the [DNS Authenticator plugin for certbot](https://github.com/Infomaniak/certbot-dns-infomaniak).  Note that the `INFOMANIAK_API_TOKEN` environment variable must be set accordingly (token is generated from the Infomaniak DNS administration).
+
+```bash
+apt-get install -y certbot python3-pip
+pip3 install certbot-dns-infomaniak
+export INFOMANIAK_API_TOKEN=xxx
+certbot certonly \
+  --authenticator dns-infomaniak \
+  --server https://acme-v02.api.letsencrypt.org/directory \
+  --agree-tos \
+  --rsa-key-size 4096 \
+  -d gdc.wis2dev.io
+```
+
+Automatic renewal is then enabled by default, with `Environment="INFOMANIAK_API_TOKEN=<YOUR_API_TOKEN>"` set in `/usr/lib/systemd/system/certbot.service` (section `[Service]`).
+
+### Nginx
+
+Nginx is installed on the host system with the following updates to `/etc/nginx/sites-available/gdc.wis2dev.io`:
+
+```
+server {
+        listen 443 ssl default_server;
+        listen [::]:443 ssl default_server;
+
+        ssl_certificate /etc/letsencrypt/live/gdc.wis2dev.io/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/gdc.wis2dev.io/privkey.pem;
+
+        root /var/www/html;
+
+        server_name gdc.wis2dev.io;
+
+        location / {
+                proxy_pass http://localhost:5001/;
+        }
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host $server_name;
+
+        add_header 'Access-Control-Allow-Origin' '*';
+        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+        add_header 'Access-Control-Allow-Headers' 'DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
+}
+```
+
+```bash
+service nginx stop
+ln -s /etc/nginx/sites-available/gdc.wis2dev.io /etc/nginx/sites-enabled/gdc.wis2dev.io
+service nginx start
+```
+
+### wis2-gdc
+
+The WIS2 GDC is deployed as follows:
+
+```bash
+git clone https://github.com/wmo-im/wis2-gdc.git
+cd wis2-gdc
+```
+
+The default Docker Compose (`docker-compose.yml`) setup with the following changes:
+
+```diff
+diff --git a/docker-compose.override.yml b/docker-compose.override.yml
+index 2765537..39282f7 100644
+--- a/docker-compose.override.yml
++++ b/docker-compose.override.yml
+@@ -29,4 +29,4 @@ services:
+       - 8006:8006
+   wis2-gdc-api:
+     ports:
+-      - 80:80
++      - 5001:80
+diff --git a/wis2-gdc.env b/wis2-gdc.env
+index 4a9bae9..2f78810 100644
+--- a/wis2-gdc.env
++++ b/wis2-gdc.env
+@@ -1,5 +1,5 @@
+ export WIS2_GDC_LOGGING_LEVEL=DEBUG
+-export WIS2_GDC_API_URL=http://localhost
++export WIS2_GDC_API_URL=https://gdc.wis2dev.io
+ export WIS2_GDC_API_URL_DOCKER=http://wis2-gdc-api
+ export WIS2_GDC_BACKEND_TYPE=Elasticsearch
+ export WIS2_GDC_BACKEND_CONNECTION=http://elasticsearch:9200/wis2-discovery-metadata
+```
+
+At this point the wis2-gdc can be started as follows by running the `Makefile` startup target:
+
+```bash
+make up
+```
+
+The wis2-gdc should then be available at https://gdc.wis2dev.io
