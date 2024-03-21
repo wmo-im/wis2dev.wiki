@@ -63,6 +63,25 @@ server {
 }
 ```
 
+Streaming MQTT over port 8883 requires the following updates in `/etc/nginx/nginx.conf`:
+
+
+```
+stream {
+        upstream broker {
+                server 127.0.0.1:1883 fail_timeout=1s max_fails=1;
+        }
+        server {
+                ssl_certificate /etc/letsencrypt/live/gdc.wis2dev.io/fullchain.pem;
+                ssl_certificate_key /etc/letsencrypt/live/gdc.wis2dev.io/privkey.pem;
+                ssl_protocols TLSv1.2;
+                listen 8883 ssl;
+                proxy_pass broker;
+                proxy_connect_timeout 1s;
+        }
+}
+```
+
 ```bash
 service nginx stop
 ln -s /etc/nginx/sites-available/gdc.wis2dev.io /etc/nginx/sites-enabled/gdc.wis2dev.io
