@@ -78,7 +78,7 @@ git clone https://github.com/wmo-im/wis2-gdc.git
 cd wis2-gdc
 ```
 
-The default Docker Compose (`docker-compose.yml`) setup with the following changes:
+The default setup requires the following changes:
 
 ```diff
 diff --git a/docker-compose.override.yml b/docker-compose.override.yml
