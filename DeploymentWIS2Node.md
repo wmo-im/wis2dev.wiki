@@ -11,6 +11,6 @@ At the moment (Mar'24) test1.wis2dev.io, is running on EWC at EUMETSAT.
 
 ### Software
 
-The test WIS2 Node is powered by a series of docker containers: traefik, redis, mosquitto, caddy and [wis2dev-node](https://github.com/golfvert/FakeWIS2Node) that can be used to create random files and notification message conformant with WIS2 specification.
+The test WIS2 Node is powered by a series of docker containers: traefik, redis, mosquitto, caddy and [wis2dev-node](https://github.com/golfvert/FakeWIS2Node) that can be used to create random files and notification message conformant with WIS2 specifications.
 
 ## Deployment
