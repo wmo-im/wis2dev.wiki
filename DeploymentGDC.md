@@ -20,15 +20,16 @@ The WIS2 GDC is powered by the [wis2-gdc](https://github.com/wmo-im/wis2-gdc) Re
 sudo apt update
 sudo apt install make git vim unzip nginx  -y
 # install Docker as per https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
-sudo usermod -aG docker ubuntu
+sudo 
+
 ```
 ### Certificates
 
 Certificates are managed using certbot and the [DNS Authenticator plugin for certbot](https://github.com/Infomaniak/certbot-dns-infomaniak).  Note that the `INFOMANIAK_API_TOKEN` environment variable must be set accordingly (token is generated from the Infomaniak DNS administration).
 
 ```bash
-apt-get install -y certbot python3-pip
-pip3 install certbot-dns-infomaniak
+sudo apt-get install -y certbot python3-pip
+sudo pip3 install certbot-dns-infomaniak
 export INFOMANIAK_API_TOKEN=xxx
 certbot certonly \
   --authenticator dns-infomaniak \
@@ -91,9 +92,9 @@ stream {
 ```
 
 ```bash
-service nginx stop
-ln -s /etc/nginx/sites-available/gdc.wis2dev.io /etc/nginx/sites-enabled/gdc.wis2dev.io
-service nginx start
+sudo service nginx stop
+sudo ln -s /etc/nginx/sites-available/gdc.wis2dev.io /etc/nginx/sites-enabled/gdc.wis2dev.io
+sudo service nginx start
 ```
 
 ### wis2-gdc
