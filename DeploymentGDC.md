@@ -109,27 +109,31 @@ cd wis2-gdc
 The default setup requires the following changes:
 
 ```diff
-diff --git a/docker-compose.override.yml b/docker-compose.override.yml
-index 2765537..39282f7 100644
---- a/docker-compose.override.yml
-+++ b/docker-compose.override.yml
-@@ -29,4 +29,4 @@ services:
-       - 8006:8006
-   wis2-gdc-api:
-     ports:
--      - 80:80
-+      - 5001:80
 diff --git a/wis2-gdc.env b/wis2-gdc.env
-index 4a9bae9..2f78810 100644
+index a4cd1db..d294ea1 100644
 --- a/wis2-gdc.env
 +++ b/wis2-gdc.env
-@@ -1,5 +1,5 @@
+@@ -1,12 +1,12 @@
  export WIS2_GDC_LOGGING_LEVEL=DEBUG
 -export WIS2_GDC_API_URL=http://localhost
 +export WIS2_GDC_API_URL=https://gdc.wis2dev.io
  export WIS2_GDC_API_URL_DOCKER=http://wis2-gdc-api
  export WIS2_GDC_BACKEND_TYPE=Elasticsearch
- export WIS2_GDC_BACKEND_CONNECTION=http://elasticsearch:9200/wis2-discovery-metadata
+ export WIS2_GDC_BACKEND_CONNECTION=http://wis2-gdc-backend:9200/wis2-discovery-metadata
+ export WIS2_GDC_BROKER_URL=mqtt://wis2-gdc:wis2-gdc@wis2-gdc-broker:1883
+-export WIS2_GDC_CENTRE_ID=ca-eccc-msc-global-discovery-catalogue
++export WIS2_GDC_CENTRE_ID=io-wis2dev-global-discovery-catalogue
+ export WIS2_GDC_COLLECTOR_URL=http://wis2-gdc-metrics-collector:8006
+-export WIS2_GDC_GB=mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883
++export WIS2_GDC_GB=mqtts://everyone:everyone@gb.wis2dev.io:8883
+ export WIS2_GDC_GB_TOPIC=cache/a/wis2/+/metadata/#
+ export WIS2_GDC_METADATA_ARCHIVE_ZIPFILE=/data/wis2-gdc-archive.zip
+ export WIS2_GDC_PUBLISH_REPORTS=true
+@@ -18,3 +18,4 @@ export WIS2_GDC_GB_LINK_METEOFRANCE="fr-meteo-france-global-broker,mqtts://every
+ export WIS2_GDC_GB_LINK_CMA="cn-cma-global-broker,mqtts://everyone:everyone@gb.wis.cma.cn:8883,China Meteorological Agency, Global Broker Service"
+ export WIS2_GDC_GB_LINK_NOAA="us-noaa-nws-global-broker,mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883,National Oceanic and Atmospheric Administration, National Weather Service, Global Broker Service"
+ export WIS2_GDC_GB_LINK_INMET="br-inmet-global-broker,mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883,Instituto Nacional de Meteorologia (Brazil), Global Broker Service"
++export WIS2_GDC_GB_LINK_WIS2DEV_IO="io-wis2dev-inmet-global-broker,mqtts://everyone:everyone@gb.wis2dev.io:8883,WIS2 Development network, Global Broker Service"
 ```
 
 At this point the wis2-gdc can be started as follows by running the `Makefile` startup target:
