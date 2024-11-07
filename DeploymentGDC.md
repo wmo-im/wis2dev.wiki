@@ -136,6 +136,22 @@ index a4cd1db..d294ea1 100644
 +export WIS2_GDC_GB_LINK_WIS2DEV_IO="io-wis2dev-inmet-global-broker,mqtts://everyone:everyone@gb.wis2dev.io:8883,WIS2 Development network, Global Broker Service"
 ```
 
+```diff
+diff --git a/docker-compose.override.yml b/docker-compose.override.yml
+index 79d4c79..29ddb23 100644
+--- a/docker-compose.override.yml
++++ b/docker-compose.override.yml
+@@ -26,7 +26,7 @@ services:
+       - 1884:1884  # websockets
+   wis2-gdc-api:
+     ports:
+-      - 80:80
++      - 5001:80
+   grafana:
+     ports:
+       - 3000:3000
+```
+
 At this point the wis2-gdc can be started as follows by running the `Makefile` startup target:
 
 ```bash
