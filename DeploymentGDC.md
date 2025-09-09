@@ -145,17 +145,17 @@ index 79d4c79..29ddb23 100644
        - 1884:1884  # websockets
    wis2-gdc-api:
      ports:
--      - 80:80
-+      - 5001:80
+-      - 80:8080
++      - 5001:8080
    grafana:
      ports:
        - 3000:3000
 ```
 
-At this point the wis2-gdc can be started as follows by running the `Makefile` startup target:
+At this point wis2-gdc can be started as follows by running the `Makefile` startup target:
 
 ```bash
 make up
 ```
 
-The wis2-gdc should then be available at https://gdc.wis2dev.io
+wis2-gdc should then be available at https://gdc.wis2dev.io
