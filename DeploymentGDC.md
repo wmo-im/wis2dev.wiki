@@ -58,7 +58,7 @@ server {
         server_name gdc.wis2dev.io;
 
         location / {
-                proxy_pass http://localhost:5001/;
+                proxy_pass http://localhost:8000/;
         }
 
         proxy_set_header Host $host;
@@ -134,22 +134,6 @@ index a4cd1db..d294ea1 100644
  export WIS2_GDC_GB_LINK_NOAA="us-noaa-nws-global-broker,mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883,National Oceanic and Atmospheric Administration, National Weather Service, Global Broker Service"
  export WIS2_GDC_GB_LINK_INMET="br-inmet-global-broker,mqtts://everyone:everyone@globalbroker.inmet.gov.br:8883,Instituto Nacional de Meteorologia (Brazil), Global Broker Service"
 +export WIS2_GDC_GB_LINK_WIS2DEV_IO="io-wis2dev-inmet-global-broker,mqtts://everyone:everyone@gb.wis2dev.io:8883,WIS2 Development network, Global Broker Service"
-```
-
-```diff
-diff --git a/docker-compose.override.yml b/docker-compose.override.yml
-index 79d4c79..29ddb23 100644
---- a/docker-compose.override.yml
-+++ b/docker-compose.override.yml
-@@ -26,7 +26,7 @@ services:
-       - 1884:1884  # websockets
-   wis2-gdc-api:
-     ports:
--      - 80:8080
-+      - 5001:8080
-   grafana:
-     ports:
-       - 3000:3000
 ```
 
 At this point wis2-gdc can be started as follows by running the `Makefile` startup target:
