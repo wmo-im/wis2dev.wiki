@@ -129,6 +129,7 @@ index a4cd1db..d294ea1 100644
  export WIS2_GDC_GB_TOPIC=cache/a/wis2/+/metadata/#
  export WIS2_GDC_METADATA_ARCHIVE_ZIPFILE=/data/wis2-gdc-archive.zip
  export WIS2_GDC_PUBLISH_REPORTS=true
+ export WIS2_GDC_EXPERIMENTAL=true
 @@ -18,3 +18,4 @@ export WIS2_GDC_GB_LINK_METEOFRANCE="fr-meteo-france-global-broker,mqtts://every
  export WIS2_GDC_GB_LINK_CMA="cn-cma-global-broker,mqtts://everyone:everyone@gb.wis.cma.cn:8883,China Meteorological Agency, Global Broker Service"
  export WIS2_GDC_GB_LINK_NOAA="us-noaa-nws-global-broker,mqtts://everyone:everyone@wis2globalbroker.nws.noaa.gov:8883,National Oceanic and Atmospheric Administration, National Weather Service, Global Broker Service"
