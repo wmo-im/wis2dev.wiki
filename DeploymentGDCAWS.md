@@ -1,8 +1,8 @@
-# Global Discovery Catalogue deployment
+# Global Discovery Catalogue deployment on AWS
 
 ## Overview
 
-This page describes the deployment of the WIS2 GDC on the WIS2 global infrastructure testing environment, available at https://gdc.wis2dev.io.
+This page describes the deployment of the WIS2 GDC on the WIS2 global infrastructure testing environment via Amazon/AWS, available at https://gdc.wis2dev.io.
 
 ### Infrastructure
 
