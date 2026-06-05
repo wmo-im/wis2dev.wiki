@@ -20,6 +20,10 @@ wis2-gdc is deployed on an existing environment leverging an existing Traefik se
 
 ### Initial setup
 
+### Certificates
+
+Certificates are automatically managed by Traefik.
+
 ### wis2-gdc
 
 The WIS2 GDC is deployed as follows:
