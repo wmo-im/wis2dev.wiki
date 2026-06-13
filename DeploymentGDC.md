@@ -8,7 +8,7 @@ This page describes the deployment of wis2-gdc on the WIS2 global infrastructure
 
 ### Infrastructure
 
-wis2-gdc is deployed to the WIS2 Development environment with ports 443 and 8883 enabled.
+wis2-gdc is deployed to the WIS2 Development environment with port 443 exposed both for the API and MQTT (via WebSockets).
 
 ### Software
 
