@@ -113,7 +113,7 @@ index a816fea..ec29be2 100644
 -    ports:
 -      - 3000:3000
 diff --git a/docker-compose.yml b/docker-compose.yml
-index 89a3627..8c679d6 100644
+index 89a3627..2e8b7fd 100644
 --- a/docker-compose.yml
 +++ b/docker-compose.yml
 @@ -57,7 +57,7 @@ services:
@@ -152,7 +152,7 @@ index 89a3627..8c679d6 100644
      <<: *logging
  
    wis2-gdc-broker:
-@@ -116,8 +116,13 @@ services:
+@@ -116,8 +116,14 @@ services:
      env_file:
        - wis2-gdc.env
      networks:
@@ -161,13 +161,14 @@ index 89a3627..8c679d6 100644
      <<: *logging
 +    labels:
 +      - traefik.enable=true
-+      - traefik.tcp.routers.mqtt.rule=HostSNI("gdc.wis2dev.io")
-+      - traefik.tcp.routers.mqtt.entrypoints=mqtt
-+      - traefik.tcp.services.mqtt.loadbalancer.server.port=1883
++      - traefik.http.routers.mqttws.rule=(Host(`gdc.wis2dev.io`) && PathPrefix(`/mqtt`))
++      - traefik.http.routers.mqttws.entrypoints=websecure
++      - traefik.http.routers.mqttws.tls=true
++      - traefik.http.services.mqttws.loadbalancer.server.port=1884
  
    wis2-gdc-metrics-collector:
      container_name: wis2-gdc-metrics-collector
-@@ -127,7 +132,7 @@ services:
+@@ -127,7 +133,7 @@ services:
      env_file:
        - wis2-gdc.env
      networks:
@@ -176,7 +177,7 @@ index 89a3627..8c679d6 100644
      depends_on:
        - wis2-gdc-broker
      <<: *logging
-@@ -154,7 +159,7 @@ services:
+@@ -154,7 +160,7 @@ services:
      restart: always
      command: ["/venv/bin/pywis-pubsub", "subscribe", "--config", "/app/docker/pywis-pubsub.yml", "--verbosity", "DEBUG"]
      networks:
@@ -185,7 +186,7 @@ index 89a3627..8c679d6 100644
      <<: *logging
  
    wis2-gdc-api:
-@@ -174,12 +179,28 @@ services:
+@@ -174,12 +180,28 @@ services:
        - wis2-gdc.env
      restart: unless-stopped
      networks:
