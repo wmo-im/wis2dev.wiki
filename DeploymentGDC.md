@@ -4,19 +4,19 @@
 
 ## Overview
 
-This page describes the deployment of wis2-gdc on the WIS2 global infrastructure testing environment, available at https://gdc.wis2dev.io.
+This page describes the deployment of wmo-resource-catalogue on the WIS2 global infrastructure testing environment, available at https://wmo-resource-catalogue.wis2dev.io.
 
 ### Infrastructure
 
-wis2-gdc is deployed to the WIS2 Development environment with port 443 exposed both for the API and MQTT (via WebSockets).
+wmo-resource-catalogue is deployed to the WIS2 Development environment with port 443 exposed both for the API and MQTT (via WebSockets).
 
 ### Software
 
-wis2-gdc is powered by the [wis2-gdc](https://github.com/wmo-im/wis2-gdc) Reference Implementation.
+wmo-resource-catalogue is powered by the [wmo-resource-catalogue](https://github.com/wmo-im/wmo-resource-catalogue) Reference Implementation.
 
 ## Deployment
 
-wis2-gdc is deployed on an existing environment leverging an existing Traefik setup, and applies Traefik labels to Docker Compose as well as uses the Traefik bridge network.
+wmo-resource-catalogue is deployed on an existing environment leverging an existing Traefik setup, and applies Traefik labels to Docker Compose as well as uses the Traefik bridge network.
 
 ### Initial setup
 
@@ -24,30 +24,30 @@ wis2-gdc is deployed on an existing environment leverging an existing Traefik se
 
 Certificates are automatically managed by Traefik.
 
-### wis2-gdc
+### wmo-resource-catalogue
 
 The WIS2 GDC is deployed as follows:
 
 ```bash
 # change to gbnode user
 sudo su - gbnode
-git clone https://github.com/wmo-im/wis2-gdc.git
-cd wis2-gdc
+git clone https://github.com/wmo-im/wmo-resource-catalogue.git
+cd wmo-resource-catalogue
 ```
 
-The default setup requires the following `wis2-gdc.env` file:
+The default setup requires the following `wmo-resource-catalogue.env` file:
 
 ```env
 export WIS2_GDC_LOGGING_LEVEL=DEBUG
-export WIS2_GDC_API_URL=https://gdc.wis2dev.io
-export WIS2_GDC_API_URL_DOCKER=http://wis2-gdc-api
+export WIS2_GDC_API_URL=https://wmo-resource-catalogue.wis2dev.io
+export WIS2_GDC_API_URL_DOCKER=http://wmo-resource-catalogue-api
 export WIS2_GDC_BACKEND_TYPE=Elasticsearch
-export WIS2_GDC_BACKEND_CONNECTION=http://wis2-gdc-backend:9200/wis2-discovery-metadata
-export WIS2_GDC_BROKER_URL=mqtt://wis2-gdc:wis2-gdc@wis2-gdc-broker:1883
-export WIS2_GDC_CACHE_URL=redis://wis2-gdc-cache:6379
+export WIS2_GDC_BACKEND_CONNECTION=http://wmo-resource-catalogue-backend:9200/wis2-discovery-metadata
+export WIS2_GDC_BROKER_URL=mqtt://wmo-resource-catalogue:wmo-resource-catalogue@wmo-resource-catalogue-broker:1883
+export WIS2_GDC_CACHE_URL=redis://wmo-resource-catalogue-cache:6379
 #export WIS2_GDC_BROKER_URL=mqtts://everyone:everyone@gb.wis2dev.io:8883
 export WIS2_GDC_CENTRE_ID=io-wis2dev-global-discovery-catalogue
-export WIS2_GDC_COLLECTOR_URL=http://wis2-gdc-metrics-collector:8006
+export WIS2_GDC_COLLECTOR_URL=http://wmo-resource-catalogue-metrics-collector:8006
 export WIS2_GDC_GB=mqtts://everyone:everyone@gb.wis2dev.io:8883
 export WIS2_GDC_GB_TOPIC=cache/a/wis2/+/metadata
 #export WIS2_GDC_GB_TOPIC=origin/a/wis2/+/metadata
@@ -68,7 +68,7 @@ export WIS2_GDC_SERVER_ICON=https://www.canada.ca/etc/designs/canada/wet-boew/as
 export WIS2_GDC_SERVER_LOGO=https://api.weather.gc.ca/static/img/img_eccc-logo.png
 
 # GDC API service metadata
-export WIS2_GDC_METADATA_IDENTIFICATION_TITLE=WMO WIS2 Development Network GDC
+export WIS2_GDC_METADATA_IDENTIFICATION_TITLE=WMO Resource Catalogue (developkment)
 export WIS2_GDC_METADATA_IDENTIFICATION_DESCRIPTION=${WIS2_GDC_METADATA_IDENTIFICATION_TITLE}
 export WIS2_GDC_METADATA_IDENTIFICATION_TERMS_OF_SERVICE=https://eccc-msc.github.io/open-data/usage-policy/readme_en
 export WIS2_GDC_METADATA_IDENTIFICATION_URL=https://eccc-msc.github.io/open-data/wmo-wis2/readme_en
@@ -102,14 +102,14 @@ index a816fea..ec29be2 100644
  ###############################################################################
 -
 -services:
--  wis2-gdc-broker:
+-  wmo-resource-cataloguec-broker:
 -    ports:
 -      - 1883:1883  # default
 -      - 1884:1884  # websockets
--  wis2-gdc-api:
+-  wmo-resource-catalogue-api:
 -    ports:
 -      - 8000:8080
--  wis2-gdc-grafana:
+-  wmo-resource-catalogue-grafana:
 -    ports:
 -      - 3000:3000
 diff --git a/docker-compose.yml b/docker-compose.yml
@@ -120,109 +120,109 @@ index 89a3627..2e8b7fd 100644
        interval: 5s
        retries: 100
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
  
-   wis2-gdc-prometheus:
+   wmo-resource-catalogue-prometheus:
 @@ -66,7 +66,7 @@ services:
      volumes:
-       - ./wis2-gdc-monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+       - ./wmo-resource-catalogue-monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
  
-   wis2-gdc-grafana:
+   wmo-resource-catalogue-grafana:
 @@ -75,7 +75,7 @@ services:
      env_file:
-       - wis2-gdc.env
+       - wmo-resource-catalogue.env
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      volumes:
-       - ./wis2-gdc-monitoring/grafana/datasource.yml:/etc/grafana/provisioning/datasources/grafana-datasource.yml
+       - ./wmo-resource-catalogue-monitoring/grafana/datasource.yml:/etc/grafana/provisioning/datasources/grafana-datasource.yml
      environment:
 @@ -105,7 +105,7 @@ services:
        interval: 5s
        retries: 100
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
  
-   wis2-gdc-broker:
+   wmo-resource-catalogue-broker:
 @@ -116,8 +116,14 @@ services:
      env_file:
-       - wis2-gdc.env
+       - wmo-resource-catalogue.env
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
 +    labels:
 +      - traefik.enable=true
-+      - traefik.http.routers.mqttws.rule=(Host(`gdc.wis2dev.io`) && PathPrefix(`/mqtt`))
++      - traefik.http.routers.mqttws.rule=(Host(`wmo-resource-catalogue.wis2dev.io`) && PathPrefix(`/mqtt`))
 +      - traefik.http.routers.mqttws.entrypoints=websecure
 +      - traefik.http.routers.mqttws.tls=true
 +      - traefik.http.services.mqttws.loadbalancer.server.port=1884
  
-   wis2-gdc-metrics-collector:
-     container_name: wis2-gdc-metrics-collector
+   wmo-resource-catalogue-metrics-collector:
+     container_name: wmo-resource-catalogue-metrics-collector
 @@ -127,7 +133,7 @@ services:
      env_file:
-       - wis2-gdc.env
+       - wmo-resource-catalogue.env
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      depends_on:
-       - wis2-gdc-broker
+       - wmo-resource-catalogue-broker
      <<: *logging
 @@ -154,7 +160,7 @@ services:
      restart: always
      command: ["/venv/bin/pywis-pubsub", "subscribe", "--config", "/app/docker/pywis-pubsub.yml", "--verbosity", "DEBUG"]
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
  
-   wis2-gdc-api:
+   wmo-resource-catalogue-api:
 @@ -174,12 +180,28 @@ services:
-       - wis2-gdc.env
+       - wmo-resource-catalogue.env
      restart: unless-stopped
      networks:
--      - wis2-gdc-net
+-      - wmo-resource-catalogue-net
 +      - gbnet
      <<: *logging
 +    labels:
 +      traefik.enable: true
 +
-+      traefik.http.routers.wis2-gdc.entrypoints: websecure
-+      traefik.http.routers.wis2-gdc.rule: Host("gdc.wis2dev.io")
-+      traefik.http.routers.wis2-gdc.tls.certresolver: letsencrypt
++      traefik.http.routers.wmo-resource-catalogue.entrypoints: websecure
++      traefik.http.routers.wmo-resource-catalogue.rule: Host("wmo-resource-catalogue.wis2dev.io")
++      traefik.http.routers.wmo-resource-catalogue.tls.certresolver: letsencrypt
 +
-+      traefik.http.services.wis2-gdc.loadbalancer.server.port: 8080
-+      traefik.http.services.wis2-gdc.loadbalancer.server.scheme: http
++      traefik.http.services.wmo-resource-catalogue.loadbalancer.server.port: 8080
++      traefik.http.services.wmo-resource-catalogue.loadbalancer.server.scheme: http
 +
-+      traefik.http.routers.wis2-gdc.middlewares: wis2-gdc-headers
++      traefik.http.routers.wmo-resource-catalogue.middlewares: wmo-resource-catalogue-headers
 +
-+      traefik.http.middlewares.wis2-gdc-headers.headers.browserXssFilter: true
-+      traefik.http.middlewares.wis2-gdc-headers.headers.contentTypeNosniff: true
-+      traefik.http.middlewares.wis2-gdc-headers.headers.frameDeny: true
++      traefik.http.middlewares.wmo-resource-catalogue-headers.headers.browserXssFilter: true
++      traefik.http.middlewares.wmo-resource-catalogue-headers.headers.contentTypeNosniff: true
++      traefik.http.middlewares.wmo-resource-catalogue-headers.headers.frameDeny: true
  
  volumes:
-   wis2-gdc-backend-data:
-   wis2-gdc-management-data:
+   wmo-resource-catalogue-backend-data:
+   wmo-resource-catalogue-management-data:
  
  networks:
--  wis2-gdc-net:
+-  wmo-resource-catalogue-net:
 +  gbnet:
 +    external: true
 ```
 
-At this point wis2-gdc can be started as follows by running the `Makefile` startup target:
+At this point wmo-resource-catalogue can be started as follows by running the `Makefile` startup target:
 
 ```bash
 make up
 ```
 
-wis2-gdc should then be available at https://gdc.wis2dev.io
+wmo-resource-catalogue should then be available at https://wmo-resource-catalogue.wis2dev.io
